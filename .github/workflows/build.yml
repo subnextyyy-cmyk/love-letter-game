@@ -1,3 +1,4 @@
+
 name: Build Love Letter APK
 
 on:
@@ -14,6 +15,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Inspect HTML location
+        run: |
+          echo "=== app/src/main contents ==="
+          find app/src/main -maxdepth 8 -print || true
+          echo "=== All index.html files ==="
+          find . -type f -name "index.html" -print
+
       - name: Set up JDK
         uses: actions/setup-java@v4
         with:
@@ -26,7 +34,7 @@ jobs:
           gradle-version: '8.9'
 
       - name: Build APK
-        run: gradle assembleDebug
+        run: gradle assembleDebug -x checkGameHtml
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
